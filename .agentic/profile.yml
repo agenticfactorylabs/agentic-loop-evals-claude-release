@@ -1,0 +1,83 @@
+# A scratch consumer for the eval set (feature 007 X16), written by run-evals.mjs --prepare.
+# Nothing merges unattended: an eval's pull requests stay open for a person to read.
+version: 1
+name: loop-evals-release-branch-claude
+runners:
+  agent:
+    - ubuntu-24.04
+  slim:
+    - ubuntu-24.04
+  ci:
+    - ubuntu-24.04
+llm:
+  engine: claude
+  model: claude-sonnet-5
+  secret: ANTHROPIC_API_KEY
+bot:
+  appLogin: personalcorpacc-agentic-loop[bot]
+  gitIdentity: personalcorpacc-agentic-loop[bot]
+  appIdSecret: BOT_APP_ID
+  keySecret: BOT_PRIVATE_KEY
+memory:
+  enabled: false
+codegraph:
+  enabled: false
+stack:
+  - node-pnpm
+projects:
+  - path: .
+    stack: node-pnpm
+    label: app
+    install: pnpm install --frozen-lockfile
+    build: pnpm run build
+    test: pnpm run test
+branching:
+  strategy: release-branch
+  cutFrom: main
+  mergeMethod: squash
+  branchNaming: agent/{issue}-{run}
+  releasePattern: release/{version}
+  cadence: monthly
+  autoMerge:
+    mode: off
+    targets: []
+ci:
+  template: app-ci-node-app
+  workflowName: CI
+release:
+  versionSource: git-tag
+  viaPullRequest: true
+audit:
+  cronSlot: 3
+crons:
+  audit: off
+  auditClose: off
+  cleanupArtifacts: off
+  belt: 23 * * * *
+  promote: 13 * * * *
+docsAudit:
+  everyDays: 1
+limits:
+  staleAuditDays: 1
+  configRetryHours: 1
+  slowRetryDays: 1
+evidence:
+  enabled: true
+  beforeReview: true
+  startCommand: pnpm run preview
+  url: http://127.0.0.1:4173/
+deploy:
+  environments:
+    - eval
+  expectWithinMinutes: 0
+digest:
+  enabled: true
+gate:
+  reach:
+    ownerPaths:
+      - owned/**
+    newDependencies: true
+constitution:
+  entry: AGENTS.md
+  docs:
+    - ARCHITECTURE.md

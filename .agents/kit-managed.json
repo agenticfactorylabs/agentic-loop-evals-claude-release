@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "files": {
+    ".agents/skills/plan-explore/SKILL.md": "a980daa6103c3a8893efd108cd7372e7da746a8494330e19a5906fcc83f49c46",
+    ".agents/skills/plan-implement/SKILL.md": "b4be31212af7f05286270bdefd5137cf7cefcc926a7b3a16e2974618d08b9316",
+    ".agents/skills/plan-propose/SKILL.md": "f54468b217c66eb1b492886a5b8a584885db8469b470845c7ad36ef0bf0a3aa8",
+    ".agents/skills/plan-propose/task-annotation.md": "4696f8ce80d6afc2103d576082c686f3cf273c80fdc1af477c34402668bf7a5b",
+    ".agents/skills/plan-run/branching.md": "c47c8957ae9147c33fe4534d30e629ac79a575e3a96803e939337db929b9f1c8",
+    ".agents/skills/plan-run/failure-policy.md": "36fe5b4c127deb1037360262d3ee2b310d5ff5fa6d9f47039647ae57b2104968",
+    ".agents/skills/plan-run/outcome-line.md": "64437950253e04353ef78eb3b79a77989aecab52b63b9362b934be09053e4ab0",
+    ".agents/skills/plan-run/output-interactive.md": "7ba4198994b1595093884d9b21655ee18a75ba0e389e3ad67b5df4020255249c",
+    ".agents/skills/plan-run/output-mode.md": "262e562dc29a13c65a39fc0140111be1460d2e357b782e0b5e8f9083b05bc34b",
+    ".agents/skills/plan-run/output-unattended.md": "d9a1b6e9007f254e5316355ceadf6408ba0fc2ab2b93b2774ba984d2feaafc4c",
+    ".agents/skills/plan-run/SKILL.md": "567f3d31f328c12a93af5470866471b0e026173ad6c077e66410e0c6e398c335",
+    ".agents/skills/plan-story/SKILL.md": "94d3228eb9a9308bfd48a10894ce33f4e23b80afa78df4cd1d2df68657c6b44e",
+    ".agents/skills/plan-verification/SKILL.md": "ee7d2612d9c432b574fe5837e8b54a687c61f2f717a377a8d293ec0e837ed6e0",
+    ".agents/skills/repo-audit/SKILL.md": "1e7a7699e25d7e2e5cbdacb250ab538d38322c7312218191e1e57ae471bfda6f",
+    ".agents/skills/repo-verify/SKILL.md": "faa623b628a0886f5518d64cc83ee3b795a46e980544ee3a02f2f4399fa2a0b3",
+    ".agents/skills/guardrails-generic/SKILL.md": "05f67edf45f4aa6e37afce75ac31286cac1fe6f3276ca706bf72f9dc4d1f3b3c",
+    ".agents/skills/plan-archive/SKILL.md": "fe7a3bd1ce4ae47ce744be18a1cd7e428d8f0ba9ef3fdc135ef706348dc5ab02",
+    ".agents/commands/plan-archive.md": "275d901779eec8ba3b6c24804e6903b8a22e460724ef9bfe33d3cfe0cad80111",
+    ".agents/commands/plan-explore.md": "6670794644c1b6b2ab8c3f85efe7d1e19ede42dbf37e075c76612615abee6cfd",
+    ".agents/commands/plan-implement.md": "2dca2fc8c65e38c58ee403861f0c6fc8818a14572b95c5836d1bd030c1e4904f",
+    ".agents/commands/plan-propose.md": "9031a119c4116aef0f68268cab556f216c9243bc1d8b12f4b519f594a708d388",
+    ".agents/commands/plan-run.md": "886db7636fc3e834966ea4cd28481940de2668c641e8671ec230f355a386d21b",
+    ".agents/commands/plan-story.md": "5e70ab90a5fe5944f1dc7df8e1b0e50a9912971e2763231edfe42ce50c0d7ee6",
+    ".agents/commands/plan-verification.md": "eb6553ae97b42690dfaefeebe75b64e272dc0fd2874077d588cf0e33de3cc2b7",
+    ".agents/commands/repo-audit.md": "3facdee34f48b36ae70a09c32e09d7695c3df0df8fa3ef814ff3cf5a4d494d10",
+    ".agents/commands/repo-verify.md": "3f53aa40f37b0113a5b3ff649f40218ce497e763e19eadc87bd92da6817a1f73",
+    ".agents/hooks/claude-pre-tool.mjs": "ac6a7dba9a8d24067b1718525e919996c944eedc9c296ed6bb779a48b50c764d",
+    ".agents/hooks/refusals.mjs": "356c0e994e41bf9182ceb86e18f1db718cd75f4f8022556cde5d0280b92fbd4d",
+    ".agents/KIT.md": "84f8e40385885796f66c5fcf1da0742a22bda1c5ae579f5b54c33fe2420575d8",
+    ".agents/scripts/diff-budget.mjs": "452c94594bcf2215fce9ce79ec752b106e89c74417cf49a061d5c73469183b65",
+    "openspec/changes/archive/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "openspec/specs/.gitkeep": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "sources": {
+    ".agents/skills/guardrails-generic/SKILL.md": "05f67edf45f4aa6e37afce75ac31286cac1fe6f3276ca706bf72f9dc4d1f3b3c",
+    ".agents/skills/plan-archive/SKILL.md": "fe7a3bd1ce4ae47ce744be18a1cd7e428d8f0ba9ef3fdc135ef706348dc5ab02"
+  }
+}
