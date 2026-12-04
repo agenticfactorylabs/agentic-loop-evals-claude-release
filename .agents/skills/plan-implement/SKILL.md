@@ -54,9 +54,11 @@ Before hydrating the Todo board, resolve every task's annotated worker. If any t
 **4. Worker context.** Before each wave, derive file-disjointness from `touches:` globs and `git diff`.
 
 <!-- KIT-OPTIMISATION-CODEGRAPH-START -->
+
 <!-- KIT-OPTIMISATION-CODEGRAPH-END -->
 
 <!-- KIT-OPTIMISATION-MEMORY-START -->
+
 <!-- KIT-OPTIMISATION-MEMORY-END -->
 
 **5. The wave loop.** Repeat until no tasks remain:

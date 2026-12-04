@@ -10,6 +10,7 @@ metadata:
 # Plan Archive
 
 <!-- KIT-OPTIMISATION-MEMORY-START -->
+
 <!-- KIT-OPTIMISATION-MEMORY-END -->
 
 ## Guarantees

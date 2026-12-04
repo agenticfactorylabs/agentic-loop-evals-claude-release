@@ -30,6 +30,7 @@ draft is written to pass them rather than fixed afterwards.
 ## Step 2: Analyze the codebase
 
 <!-- KIT-OPTIMISATION-MEMORY-START -->
+
 <!-- KIT-OPTIMISATION-MEMORY-END -->
 
 Use `glob` and `grep` to locate the relevant files, components, types, and patterns that the feature touches. Read the key files to understand:
