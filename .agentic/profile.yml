@@ -14,8 +14,8 @@ llm:
   model: claude-sonnet-5
   secret: ANTHROPIC_API_KEY
 bot:
-  appLogin: personalcorpacc-agentic-loop[bot]
-  gitIdentity: personalcorpacc-agentic-loop[bot]
+  appLogin: "agenticfactorylabs-loop[bot]"
+  gitIdentity: "agenticfactorylabs-loop[bot]"
   appIdSecret: BOT_APP_ID
   keySecret: BOT_PRIVATE_KEY
 memory:
@@ -64,20 +64,25 @@ limits:
 evidence:
   enabled: true
   beforeReview: true
-  startCommand: pnpm run preview
-  url: http://127.0.0.1:4173/
+  startCommand: "pnpm run preview"
+  url: "http://127.0.0.1:4173/"
 deploy:
-  environments:
-    - eval
+  environments: ["eval"]
   expectWithinMinutes: 0
 digest:
   enabled: true
 gate:
   reach:
-    ownerPaths:
-      - owned/**
+    ownerPaths: ["owned/**"]
     newDependencies: true
 constitution:
   entry: AGENTS.md
   docs:
     - ARCHITECTURE.md
+
+# Estimates are relative size, never days (feature 009 FR-008).
+estimation:
+  enabled: true
+  scale: ["1", "2", "3", "5", "8", "13", "21"]
+  labelPrefix: sp-
+  unitWording: "points"

@@ -13,6 +13,7 @@ metadata:
 Load `@openspec-explore` and follow every step defined in it.
 
 <!-- KIT-OPTIMISATION-MEMORY-START -->
+
 <!-- KIT-OPTIMISATION-MEMORY-END -->
 
 ## Guarantees
