@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/actions/audit/collect-loop-health/excerpts.sh. Profile digest: 9adf7cef7068. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/audit/collect-loop-health/excerpts.sh. Profile digest: b15a1011b200. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Log excerpts for the loop-health audit's agent (feature 015 T036): for each fingerprint the
 # collector found in a run, the tail of the failed job's log in its most recent run, written to
