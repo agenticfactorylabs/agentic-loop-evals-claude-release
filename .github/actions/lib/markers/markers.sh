@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/actions/lib/markers/markers.sh. Profile digest: d04f0f63b140. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/actions/lib/markers/markers.sh. Profile digest: 9adf7cef7068. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # The one reader and writer of the loop's HTML comment markers, `<!-- kind: value -->`
 # (feature 007 FR-117, FR-157).
