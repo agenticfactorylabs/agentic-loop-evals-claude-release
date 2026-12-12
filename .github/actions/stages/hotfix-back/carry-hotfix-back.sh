@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/actions/stages/hotfix-back/carry-hotfix-back.sh. Profile digest: 9adf7cef7068. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/stages/hotfix-back/carry-hotfix-back.sh. Profile digest: b15a1011b200. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Cherry-pick a hotfix that merged into a release branch onto the trunk and open the
 # carry-back pull request (FR-055). Run from a full-history checkout whose `origin` the App

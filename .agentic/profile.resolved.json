@@ -1,10 +1,11 @@
 {
   "schema": 1,
-  "package": "@agenticfactorylabs/loop",
+  "package": "@software-factory-dev/loop",
   "version": "0.5.1",
-  "digest": "9adf7cef7068a193b375fdbcb5c3537cb82d39056b5fef5e31de992cd26e4286",
-  "profileSha256": "182baa92830fa2e303b69847e8e92376778de05af718c87949b916bb6cce95d8",
+  "digest": "b15a1011b200fb2651fd965935696bb3778ca3242eef55c75739628d6ade0921",
+  "profileSha256": "0a430ec4120b97dc64e00fc634dd089daff6cc45498c02a918a499944103a21c",
   "values": {
+    "audit.architecture.moduleDepth": 2,
     "audit.cronSlot": 3,
     "bot.appIdSecret": "BOT_APP_ID",
     "bot.appLogin": "agenticfactorylabs-loop[bot]",
@@ -22,6 +23,7 @@
     "branching.snapshotBranchTemplate": "promote/{stage}-{sha}",
     "branching.strategy": "release-branch",
     "budgets.allowOnCoreRoutes": false,
+    "budgets.weekly.triage.credits": 100000,
     "capabilities.plan-archive.command": "plan-archive",
     "capabilities.plan-archive.skill": "plan-archive",
     "capabilities.plan-explore.command": "plan-explore",
@@ -63,6 +65,8 @@
     "digest.enabled": true,
     "digest.notify": [],
     "docsAudit.everyDays": 1,
+    "dormancy.dormantRate.belt": "53 5 * * *",
+    "dormancy.enabled": true,
     "estimation.enabled": true,
     "estimation.labelPrefix": "sp-",
     "estimation.scale": [
@@ -134,7 +138,7 @@
     "llm.model": "claude-sonnet-5",
     "llm.secret": "ANTHROPIC_API_KEY",
     "loopAudit.cooldownHours": 6,
-    "loopAudit.enabled": false,
+    "loopAudit.enabled": true,
     "loopAudit.maxOpenReports": 2,
     "loopAudit.maxRuns": 30,
     "loopAudit.recurAt": 3,
@@ -159,6 +163,34 @@
     ],
     "tracker.kind": "github-issues",
     "version": 1,
+    "audit.architecture.layers": [
+      {
+        "mayImport": [
+          "domain",
+          "shared"
+        ],
+        "name": "web",
+        "paths": [
+          "src/web/**"
+        ]
+      },
+      {
+        "mayImport": [
+          "shared"
+        ],
+        "name": "domain",
+        "paths": [
+          "src/domain/**"
+        ]
+      },
+      {
+        "mayImport": [],
+        "name": "shared",
+        "paths": [
+          "src/shared/**"
+        ]
+      }
+    ],
     "projects": [
       {
         "build": "pnpm run build",
@@ -222,6 +254,7 @@
     }
   },
   "source": {
+    "audit.architecture.moduleDepth": "repo",
     "audit.cronSlot": "repo",
     "bot.appIdSecret": "repo",
     "bot.appLogin": "repo",
@@ -239,6 +272,7 @@
     "branching.snapshotBranchTemplate": "engine",
     "branching.strategy": "repo",
     "budgets.allowOnCoreRoutes": "engine",
+    "budgets.weekly.triage.credits": "repo",
     "capabilities.plan-archive.command": "engine",
     "capabilities.plan-archive.skill": "engine",
     "capabilities.plan-explore.command": "engine",
@@ -276,6 +310,8 @@
     "digest.enabled": "repo",
     "digest.notify": "engine",
     "docsAudit.everyDays": "repo",
+    "dormancy.dormantRate.belt": "repo",
+    "dormancy.enabled": "repo",
     "estimation.enabled": "repo",
     "estimation.labelPrefix": "repo",
     "estimation.scale": "repo",
@@ -337,7 +373,7 @@
     "llm.model": "repo",
     "llm.secret": "repo",
     "loopAudit.cooldownHours": "engine",
-    "loopAudit.enabled": "engine",
+    "loopAudit.enabled": "repo",
     "loopAudit.maxOpenReports": "engine",
     "loopAudit.maxRuns": "engine",
     "loopAudit.recurAt": "engine",
@@ -354,6 +390,7 @@
     "stack": "repo",
     "tracker.kind": "engine",
     "version": "repo",
+    "audit.architecture.layers": "repo",
     "projects": "repo",
     "prices": "engine"
   },
