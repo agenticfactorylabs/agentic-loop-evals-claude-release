@@ -4,9 +4,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const workflowDirectory = existsSync("payload/workflows")
-  ? "payload/workflows"
-  : ".github/workflows";
+const workflowDirectory = existsSync("payload/workflows") ? "payload/workflows" : ".github/workflows";
 
 // On Windows, `gh` resolves to a shim that spawnSync cannot find without a shell.
 // Resolve the full path via `where` so spawnSync works with shell: false (security-safe).
@@ -16,10 +14,7 @@ function resolveGhPath() {
   if (process.platform !== "win32") return "gh";
   const result = spawnSync("where", ["gh"], { encoding: "utf8", shell: false });
   if (result.status === 0) {
-    const found = result.stdout
-      .split("\n")
-      .map((s) => s.trim())
-      .filter(Boolean);
+    const found = result.stdout.split("\n").map((s) => s.trim()).filter(Boolean);
     const chosen = found.find((path) => /\.exe$/i.test(path)) ?? found[0];
     if (chosen) return chosen;
   }
@@ -43,44 +38,25 @@ function undeclaredNeeds(lock) {
   let refs = new Set();
   const flush = () => {
     if (!job) return;
-    for (const ref of refs)
-      if (!needs.has(ref)) violations.push({ job, ref, needs: [...needs].sort() });
+    for (const ref of refs) if (!needs.has(ref)) violations.push({ job, ref, needs: [...needs].sort() });
   };
   for (const line of lock.split("\n")) {
-    if (/^jobs:\s*$/.test(line)) {
-      inJobs = true;
-      continue;
-    }
+    if (/^jobs:\s*$/.test(line)) { inJobs = true; continue; }
     if (inJobs && /^[^\s#]/.test(line)) inJobs = false;
     if (!inJobs) continue;
     const start = line.match(/^  ([a-z_][a-zA-Z0-9_-]*):\s*$/);
-    if (start) {
-      flush();
-      job = start[1];
-      jobs += 1;
-      needs = new Set();
-      refs = new Set();
-      inList = false;
-      continue;
-    }
+    if (start) { flush(); job = start[1]; jobs += 1; needs = new Set(); refs = new Set(); inList = false; continue; }
     if (!job) continue;
-    if (/^    needs:\s*$/.test(line)) {
-      inList = true;
-      continue;
-    }
+    if (/^    needs:\s*$/.test(line)) { inList = true; continue; }
     const inline = line.match(/^    needs:\s*(.+?)\s*$/);
     if (inline) {
-      for (const n of inline[1].replace(/[\[\]]/g, "").split(","))
-        if (n.trim()) needs.add(n.trim());
+      for (const n of inline[1].replace(/[\[\]]/g, "").split(",")) if (n.trim()) needs.add(n.trim());
       inList = false;
       continue;
     }
     if (inList) {
       const item = line.match(/^      - (\S+)\s*$/);
-      if (item) {
-        needs.add(item[1]);
-        continue;
-      }
+      if (item) { needs.add(item[1]); continue; }
       inList = false;
     }
     for (const m of line.matchAll(/needs\.([a-z_][a-zA-Z0-9_-]*)\./g)) refs.add(m[1]);
@@ -89,14 +65,10 @@ function undeclaredNeeds(lock) {
   return { jobs, violations };
 }
 
-const compile = spawnSync(
-  resolveGhPath(),
-  ["aw", "compile", "--strict", "--dir", workflowDirectory],
-  {
-    stdio: "inherit",
-    shell: false,
-  },
-);
+const compile = spawnSync(resolveGhPath(), ["aw", "compile", "--strict", "--dir", workflowDirectory], {
+  stdio: "inherit",
+  shell: false,
+});
 
 if (compile.error?.code === "ENOENT" || compile.status === null) {
   process.stderr.write("Could not run `gh aw compile`. Install githubnext/gh-aw first.\n");
@@ -110,15 +82,15 @@ function lintLock(file, text) {
   if (lint.jobs === 0) {
     process.stderr.write(
       `${file}: the needs lint found no jobs; the gh-aw lock layout changed. ` +
-        `Re-anchor undeclaredNeeds() in payload/scripts/compile-agent-workflows.mjs.\n`,
+      `Re-anchor undeclaredNeeds() in payload/scripts/compile-agent-workflows.mjs.\n`,
     );
     process.exitCode = 1;
   }
   for (const v of lint.violations) {
     process.stderr.write(
       `${file}: job "${v.job}" reads needs.${v.ref} but its needs are [${v.needs.join(", ")}]; ` +
-        `the reference resolves to '' at runtime. For activation, list the job under on.needs in the ` +
-        `source frontmatter; for a custom job, add it to that job's needs.\n`,
+      `the reference resolves to '' at runtime. For activation, list the job under on.needs in the ` +
+      `source frontmatter; for a custom job, add it to that job's needs.\n`,
     );
     process.exitCode = 1;
   }
@@ -129,8 +101,7 @@ function lintLock(file, text) {
 // time, the opencode install line was wrapped in itself, and the consumer freshness check could
 // never be clean (incident I-46). The sentinel marks a processed
 // lock; a lock that carries it is linted and otherwise left as it is.
-const SENTINEL =
-  "# post-processed by scripts/compile-agent-workflows.mjs; run it again and nothing changes";
+const SENTINEL = "# post-processed by scripts/compile-agent-workflows.mjs; run it again and nothing changes";
 
 // Every rewrite this script makes to gh-aw's compiled output, as a table (FR-035, review WF-09).
 // Each was a silent failure once; a gh-aw upgrade that reshapes its anchor brings the failure
@@ -156,8 +127,7 @@ const REWRITES = [
     id: "sentinel",
     when: "always",
     upstream: null,
-    apply: (t) =>
-      t.replace(/^(# This file was automatically generated by gh-aw[^\n]*\n)/m, `$1${SENTINEL}\n`),
+    apply: (t) => t.replace(/^(# This file was automatically generated by gh-aw[^\n]*\n)/m, `$1${SENTINEL}\n`),
   },
   {
     // OPENCODE_MODEL is left as compiled: OpenCode v2's runner (gh-aw v1.3.1) refuses to start
@@ -166,13 +136,9 @@ const REWRITES = [
     id: "model info",
     when: "always",
     upstream: null,
-    apply: (t) =>
-      t
-        .replace(/GH_AW_INFO_MODEL: "[^"]*"/g, 'GH_AW_INFO_MODEL: "per-agent"')
-        .replace(
-          /GH_AW_INFO_MODEL_COSTS: '[^']*'/g,
-          "GH_AW_INFO_MODEL_COSTS: '{\"providers\":{}}'",
-        ),
+    apply: (t) => t
+      .replace(/GH_AW_INFO_MODEL: "[^"]*"/g, 'GH_AW_INFO_MODEL: "per-agent"')
+      .replace(/GH_AW_INFO_MODEL_COSTS: '[^']*'/g, 'GH_AW_INFO_MODEL_COSTS: \'{"providers":{}}\''),
   },
   {
     // gh-aw defaults NPM_CONFIG_MIN_RELEASE_AGE to 3 days, which blocks any package
@@ -184,8 +150,7 @@ const REWRITES = [
     id: "npm release age",
     when: ["opencode", "claude", "codex", "gemini"],
     upstream: "NPM_CONFIG_MIN_RELEASE_AGE is fixed at 3 days with no frontmatter override",
-    apply: (t) =>
-      t.replace(/NPM_CONFIG_MIN_RELEASE_AGE: ['\"]?3['\"]?/g, "NPM_CONFIG_MIN_RELEASE_AGE: '1'"),
+    apply: (t) => t.replace(/NPM_CONFIG_MIN_RELEASE_AGE: ['\"]?3['\"]?/g, "NPM_CONFIG_MIN_RELEASE_AGE: '1'"),
   },
   {
     // The MCP gateway runs inside a per-runner Docker-in-Docker daemon. gh-aw publishes it on
@@ -195,10 +160,8 @@ const REWRITES = [
     // port on loopback only, because the DinD container is published as 127.0.0.1:<port>.
     id: "MCP gateway bind",
     when: "always",
-    upstream:
-      "the MCP gateway publishes on 127.0.0.1, unreachable from the outer publish under Docker-in-Docker",
-    apply: (t) =>
-      t.replaceAll("-p 127.0.0.1:'\"${MCP_GATEWAY_PORT}\"':", "-p '\"${MCP_GATEWAY_PORT}\"':"),
+    upstream: "the MCP gateway publishes on 127.0.0.1, unreachable from the outer publish under Docker-in-Docker",
+    apply: (t) => t.replaceAll("-p 127.0.0.1:'\"${MCP_GATEWAY_PORT}\"':", "-p '\"${MCP_GATEWAY_PORT}\"':"),
   },
   {
     // awf chroots into the Docker daemon's filesystem and requires it to be the runner's own
@@ -211,8 +174,7 @@ const REWRITES = [
     id: "awf host lock",
     when: "always",
     upstream: "awf's container names are fixed, so two agent jobs on one host collide",
-    apply: (t) =>
-      t.replaceAll("          awf --config", "          flock /tmp/agentic-awf.lock awf --config"),
+    apply: (t) => t.replaceAll('          awf --config', '          flock /tmp/agentic-awf.lock awf --config'),
   },
   {
     // Each runner needs its own gateway port: runners on one host publish to one loopback, so
@@ -220,11 +182,7 @@ const REWRITES = [
     id: "MCP gateway port",
     when: "always",
     upstream: "MCP_GATEWAY_PORT is exported as a fixed 8080",
-    apply: (t) =>
-      t.replaceAll(
-        'export MCP_GATEWAY_PORT="8080"',
-        'export MCP_GATEWAY_PORT="${MCP_GATEWAY_PORT:-8080}"',
-      ),
+    apply: (t) => t.replaceAll('export MCP_GATEWAY_PORT="8080"', 'export MCP_GATEWAY_PORT="${MCP_GATEWAY_PORT:-8080}"'),
   },
   {
     // The "Copy Safe Outputs" step runs on the host after the awf container exits. At that
@@ -237,20 +195,17 @@ const REWRITES = [
     // Re-anchored for gh-aw v1.4.8 (11/12/2026), whose step copies through safe_copy.sh.
     id: "copy patches and bundles",
     when: "always",
-    upstream:
-      "the agent artifact omits the safe-outputs container's aw-*.patch and aw-*.bundle files",
-    apply: (t) =>
-      t.replace(
-        '          bash "${RUNNER_TEMP}/gh-aw/actions/safe_copy.sh" file "$GH_AW_SAFE_OUTPUTS" /tmp/gh-aw/safeoutputs.jsonl || true\n',
-        '          bash "${RUNNER_TEMP}/gh-aw/actions/safe_copy.sh" file "$GH_AW_SAFE_OUTPUTS" /tmp/gh-aw/safeoutputs.jsonl || true\n' +
-          "          # Copy patch/bundle files generated by the safeoutputs MCP container to\n" +
-          "          # RUNNER_TEMP/gh-aw/ so the upload step includes them in the artifact.\n" +
-          '          mkdir -p "${RUNNER_TEMP}/gh-aw"\n' +
-          "          ls -la /tmp/gh-aw/ 2>/dev/null || true\n" +
-          '          cp /tmp/gh-aw/aw-*.patch "${RUNNER_TEMP}/gh-aw/" 2>/dev/null || true\n' +
-          '          cp /tmp/gh-aw/aw-*.bundle "${RUNNER_TEMP}/gh-aw/" 2>/dev/null || true\n' +
-          '          ls -la "${RUNNER_TEMP}/gh-aw/"aw-* 2>/dev/null || true\n',
-      ),
+    upstream: "the agent artifact omits the safe-outputs container's aw-*.patch and aw-*.bundle files",
+    apply: (t) => t.replace(
+      '          bash "${RUNNER_TEMP}/gh-aw/actions/safe_copy.sh" file "$GH_AW_SAFE_OUTPUTS" /tmp/gh-aw/safeoutputs.jsonl || true\n',
+      '          bash "${RUNNER_TEMP}/gh-aw/actions/safe_copy.sh" file "$GH_AW_SAFE_OUTPUTS" /tmp/gh-aw/safeoutputs.jsonl || true\n' +
+      '          # Copy patch/bundle files generated by the safeoutputs MCP container to\n' +
+      '          # RUNNER_TEMP/gh-aw/ so the upload step includes them in the artifact.\n' +
+      '          mkdir -p "${RUNNER_TEMP}/gh-aw"\n' +
+      '          ls -la /tmp/gh-aw/ 2>/dev/null || true\n' +
+      '          cp /tmp/gh-aw/aw-*.patch "${RUNNER_TEMP}/gh-aw/" 2>/dev/null || true\n' +
+      '          cp /tmp/gh-aw/aw-*.bundle "${RUNNER_TEMP}/gh-aw/" 2>/dev/null || true\n' +
+      '          ls -la "${RUNNER_TEMP}/gh-aw/"aw-* 2>/dev/null || true\n'),
   },
   {
     // Add patch/bundle paths to the upload glob so the agent artifact carries what
@@ -268,16 +223,13 @@ const REWRITES = [
     // download-agent-output does not look for.
     id: "bundle upload glob",
     when: "always",
-    upstream:
-      "the agent artifact omits the safe-outputs container's aw-*.patch and aw-*.bundle files",
-    apply: (t) =>
-      t.replace(
-        "            /tmp/gh-aw/safeoutputs.jsonl\n            /tmp/gh-aw/agent_output.json\n",
-        "            /tmp/gh-aw/safeoutputs.jsonl\n" +
-          "            /tmp/gh-aw/aw-*.patch\n" +
-          "            /tmp/gh-aw/aw-*.bundle\n" +
-          "            /tmp/gh-aw/agent_output.json\n",
-      ),
+    upstream: "the agent artifact omits the safe-outputs container's aw-*.patch and aw-*.bundle files",
+    apply: (t) => t.replace(
+      '            /tmp/gh-aw/safeoutputs.jsonl\n            /tmp/gh-aw/agent_output.json\n',
+      '            /tmp/gh-aw/safeoutputs.jsonl\n' +
+      '            /tmp/gh-aw/aw-*.patch\n' +
+      '            /tmp/gh-aw/aw-*.bundle\n' +
+      '            /tmp/gh-aw/agent_output.json\n'),
   },
   {
     // "A failed run is already a red run": report-failure-as-issue: false and
@@ -287,13 +239,10 @@ const REWRITES = [
     // comment, and out of the issue tracker.
     id: "failed-jobs reporter off",
     when: "always",
-    upstream:
-      "report-failure-as-issue: false does not stop the report_failed_jobs step filing an issue; after v0.87.5, safe-outputs.report-failed-jobs: false does",
-    apply: (t) =>
-      t.replace(
-        /^([ \t]+)- name: Report failed jobs\n([ \t]*)id: report_failed_jobs\n[ \t]*if: always\(\)\n/m,
-        "$1- name: Report failed jobs\n$2id: report_failed_jobs\n$2if: false # never: failures surface in the run and the retry belt\n",
-      ),
+    upstream: "report-failure-as-issue: false does not stop the report_failed_jobs step filing an issue; after v0.87.5, safe-outputs.report-failed-jobs: false does",
+    apply: (t) => t.replace(
+      /^([ \t]+)- name: Report failed jobs\n([ \t]*)id: report_failed_jobs\n[ \t]*if: always\(\)\n/m,
+      '$1- name: Report failed jobs\n$2id: report_failed_jobs\n$2if: false # never: failures surface in the run and the retry belt\n'),
   },
   {
     // Centralised AgentMemory: an always-on service; the shim proxies to it when the URL is
@@ -325,23 +274,17 @@ const REWRITES = [
     id: "copilot staging skipped",
     when: "conditional",
     upstream: "arc-dind mode stages the copilot binary whatever the engine (related: gh-aw #76973)",
-    apply: (t) =>
-      t.replaceAll(
-        '          COPILOT_SRC="$(command -v copilot)"',
-        '          command -v copilot >/dev/null 2>&1 || { echo "no copilot binary (engine is opencode); skipping"; exit 0; }' +
-          "\n" +
-          '          COPILOT_SRC="$(command -v copilot)"',
-      ),
+    apply: (t) => t.replaceAll('          COPILOT_SRC="$(command -v copilot)"',
+      '          command -v copilot >/dev/null 2>&1 || { echo "no copilot binary (engine is opencode); skipping"; exit 0; }' + '\n' +
+      '          COPILOT_SRC="$(command -v copilot)"'),
   },
   {
     // gh-aw hardcodes a second reporter (report_failed_jobs) that files an "[aw] Failed jobs"
     // issue per red run. Same philosophy as the row above, same off switch.
     id: "failed-jobs env off",
     when: "always",
-    upstream:
-      "GH_AW_REPORT_FAILED_JOBS is set true whatever report-failure-as-issue says; after v0.87.5, safe-outputs.report-failed-jobs: false",
-    apply: (t) =>
-      t.replaceAll('GH_AW_REPORT_FAILED_JOBS: "true"', 'GH_AW_REPORT_FAILED_JOBS: "false"'),
+    upstream: "GH_AW_REPORT_FAILED_JOBS is set true whatever report-failure-as-issue says; after v0.87.5, safe-outputs.report-failed-jobs: false",
+    apply: (t) => t.replaceAll('GH_AW_REPORT_FAILED_JOBS: "true"', 'GH_AW_REPORT_FAILED_JOBS: "false"'),
   },
   {
     // gh-aw sees a custom step calling dotnet and injects its own setup-dotnet, which carries
@@ -351,24 +294,13 @@ const REWRITES = [
     // env, including ones a future gh-aw release injects.
     id: "setup-dotnet install dir",
     when: "conditional",
-    upstream:
-      "the injected setup-dotnet step has no DOTNET_INSTALL_DIR and writes /usr/share/dotnet",
-    apply: (t) =>
-      t.replace(
-        /^( +)- name: Setup \.NET\n\1  uses: actions\/setup-dotnet@[^\n]*\n\1  with:\n((?:\1    [^\n]*\n)+)(?!\1  env:)/gm,
-        (_m, indent, withBody) =>
-          indent +
-          "- name: Setup .NET\n" +
-          indent +
-          "  uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0\n" +
-          indent +
-          "  with:\n" +
-          withBody +
-          indent +
-          "  env:\n" +
-          indent +
-          "    DOTNET_INSTALL_DIR: ${{ runner.tool_cache }}/dotnet\n",
-      ),
+    upstream: "the injected setup-dotnet step has no DOTNET_INSTALL_DIR and writes /usr/share/dotnet",
+    apply: (t) => t.replace(
+      /^( +)- name: Setup \.NET\n\1  uses: actions\/setup-dotnet@[^\n]*\n\1  with:\n((?:\1    [^\n]*\n)+)(?!\1  env:)/gm,
+      (_m, indent, withBody) =>
+        indent + '- name: Setup .NET\n' + indent + '  uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68 # v6.0.0\n' +
+        indent + '  with:\n' + withBody +
+        indent + '  env:\n' + indent + '    DOTNET_INSTALL_DIR: ${{ runner.tool_cache }}/dotnet\n'),
   },
   {
     // One warm server per runner, on its own port, with its own data directory. Keyed on the
@@ -377,8 +309,7 @@ const REWRITES = [
     id: "opencode data per runner",
     when: ["opencode"],
     upstream: "the opencode server's data directory is one fixed path per host",
-    apply: (t) =>
-      t.replace(/\/tmp\/opencode-data(?!-\$\{\{)/g, () => "/tmp/opencode-data-${{ runner.name }}"),
+    apply: (t) => t.replace(/\/tmp\/opencode-data(?!-\$\{\{)/g, () => '/tmp/opencode-data-${{ runner.name }}'),
   },
 ];
 
@@ -389,12 +320,8 @@ process.on("exit", () => {
   if (process.env.COMPILE_REWRITE_REPORT !== "1") return;
   for (const rewrite of REWRITES) {
     const rows = rewriteTally.filter((row) => row.id === rewrite.id);
-    const hit = rows
-      .filter((row) => row.matched)
-      .map((row) => `${row.file.replace(/\.lock\.yml$/, "")}(${row.engine})`);
-    process.stderr.write(
-      `rewrite ${JSON.stringify(rewrite.id)} [${Array.isArray(rewrite.when) ? rewrite.when.join(",") : rewrite.when}]: ${hit.length}/${rows.length} ${hit.join(" ")}\n`,
-    );
+    const hit = rows.filter((row) => row.matched).map((row) => `${row.file.replace(/\.lock\.yml$/, "")}(${row.engine})`);
+    process.stderr.write(`rewrite ${JSON.stringify(rewrite.id)} [${Array.isArray(rewrite.when) ? rewrite.when.join(",") : rewrite.when}]: ${hit.length}/${rows.length} ${hit.join(" ")}\n`);
   }
 });
 
@@ -420,7 +347,7 @@ for (const file of readdirSync(workflowDirectory)) {
     if (!matched && expectedIn(rewrite, engine)) {
       process.stderr.write(
         `compile rewrite "${rewrite.id}" no longer matches in ${file} (engine ${engine}): the gh-aw template changed. ` +
-          `Re-anchor it in REWRITES in payload/scripts/compile-agent-workflows.mjs (FR-035).\n`,
+        `Re-anchor it in REWRITES in payload/scripts/compile-agent-workflows.mjs (FR-035).\n`,
       );
       process.exitCode = 1;
     }
@@ -445,13 +372,11 @@ for (const file of readdirSync(workflowDirectory)) {
     const next = rest.search(/\n  [a-z_][a-zA-Z_-]*:\n/);
     if (start !== -1 && next !== -1) {
       const end = start + 1 + next;
-      const span = rewritten
-        .slice(start, end)
-        .replace(
-          /(uses: actions\/checkout@[^\n]*\n(\s+)with:\n(?:\2  [^\n]+\n)*)/,
-          (whole, _block, indent) =>
-            whole.includes("ref:") ? whole : whole + indent + "  ref: main\n",
-        );
+      const span = rewritten.slice(start, end).replace(
+        /(uses: actions\/checkout@[^\n]*\n(\s+)with:\n(?:\2  [^\n]+\n)*)/,
+        (whole, _block, indent) =>
+          whole.includes("ref:") ? whole : whole + indent + "  ref: main\n",
+      );
       rewritten = rewritten.slice(0, start) + span + rewritten.slice(end);
     }
   }
@@ -461,25 +386,16 @@ for (const file of readdirSync(workflowDirectory)) {
   // failure mode returns (an artifact with no bundle, a skipped push, a green gate on
   // an untouched pull request). Failing the compile is the only loud signal there is.
   for (const check of [
-    {
-      name: "bundle upload glob",
-      ok: /\n( +)- name: Upload agent artifacts\n\1  if: always\(\)[^\n]*\n\1  continue-on-error: true\n\1  uses: actions\/upload-artifact@[^\n]*\n\1  with:\n\1    name: \$\{\{ needs\.activation\.outputs\.artifact_prefix \}\}agent\n\1    path: \|\n(?:\1      [^\n]*\n)*\1      \/tmp\/gh-aw\/aw-\*\.bundle\n/,
-    },
+    { name: "bundle upload glob", ok: /\n( +)- name: Upload agent artifacts\n\1  if: always\(\)[^\n]*\n\1  continue-on-error: true\n\1  uses: actions\/upload-artifact@[^\n]*\n\1  with:\n\1    name: \$\{\{ needs\.activation\.outputs\.artifact_prefix \}\}agent\n\1    path: \|\n(?:\1      [^\n]*\n)*\1      \/tmp\/gh-aw\/aw-\*\.bundle\n/ },
     // gh-aw v1.4.8 opens the step with a self-hosted guard that exits unless this job holds the
     // shared-daemon lease; each local runner has its own daemon, so the guard passes (11/12/2026).
-    {
-      name: "placeholder step intact",
-      ok: /\n( +)- name: Write agent output placeholder if missing\n\1  if: always\(\)\n\1  run: \|\n(?:\1    if \[\[ "\$\{RUNNER_ENVIRONMENT:-\}" == "self-hosted" \]\] && ! [^\n]*docker_lease\.cjs" assert; then\n\1      echo "[^"\n]*"\n\1      exit 0\n\1    fi\n)?\1    if \[ ! -f \/tmp\/gh-aw\/agent_output\.json \]; then\n\1      echo '\{"items":\[\]\}' > \/tmp\/gh-aw\/agent_output\.json\n\1    fi\n/,
-    },
-    {
-      name: "failed-jobs reporter disabled",
-      ok: /- name: Report failed jobs\n[ \t]*id: report_failed_jobs\n[ \t]*if: false[^\n]*\n/,
-    },
+    { name: "placeholder step intact", ok: /\n( +)- name: Write agent output placeholder if missing\n\1  if: always\(\)\n\1  run: \|\n(?:\1    if \[\[ "\$\{RUNNER_ENVIRONMENT:-\}" == "self-hosted" \]\] && ! [^\n]*docker_lease\.cjs" assert; then\n\1      echo "[^"\n]*"\n\1      exit 0\n\1    fi\n)?\1    if \[ ! -f \/tmp\/gh-aw\/agent_output\.json \]; then\n\1      echo '\{"items":\[\]\}' > \/tmp\/gh-aw\/agent_output\.json\n\1    fi\n/ },
+    { name: "failed-jobs reporter disabled", ok: /- name: Report failed jobs\n[ \t]*id: report_failed_jobs\n[ \t]*if: false[^\n]*\n/ },
   ]) {
     if (!check.ok.test(rewritten)) {
       process.stderr.write(
         `compile patch "${check.name}" no longer matches in ${file}: the gh-aw template changed. ` +
-          `Re-anchor the rewrite in payload/scripts/compile-agent-workflows.mjs, or agent pushes are silently dropped.\n`,
+        `Re-anchor the rewrite in payload/scripts/compile-agent-workflows.mjs, or agent pushes are silently dropped.\n`,
       );
       process.exitCode = 1;
     }
@@ -492,26 +408,16 @@ for (const file of readdirSync(workflowDirectory)) {
   // reads (FR-052, FR-061). Checked here rather than only in this package's tests, because
   // the consumer compiles too, and the consumer is where a gh-aw upgrade lands first.
   const workerSource = path.replace(/\.lock\.yml$/, ".md");
-  const isStaged =
-    existsSync(workerSource) && /^ {2}staged: true$/m.test(readFileSync(workerSource, "utf8"));
+  const isStaged = existsSync(workerSource) && /^ {2}staged: true$/m.test(readFileSync(workerSource, "utf8"));
 
   for (const [name, expectations] of Object.entries({
     create_pull_request: {
-      required: {
-        signed_commits: false,
-        auto_close_issue: false,
-        preserve_branch_name: true,
-        fallback_as_issue: false,
-      },
+      required: { signed_commits: false, auto_close_issue: false, preserve_branch_name: true, fallback_as_issue: false },
       absent: ["allowed_base_branches", "recreate_ref"],
       nonEmpty: ["base_branch", "branch_prefix"],
     },
     push_to_pull_request_branch: {
-      required: {
-        signed_commits: false,
-        fallback_as_pull_request: false,
-        check_branch_protection: false,
-      },
+      required: { signed_commits: false, fallback_as_pull_request: false, check_branch_protection: false },
       absent: [],
       nonEmpty: [],
     },
@@ -523,9 +429,7 @@ for (const file of readdirSync(workflowDirectory)) {
       try {
         config = JSON.parse(line[1].replaceAll('\\"', '"'));
       } catch {
-        process.stderr.write(
-          `${file}: ${key} is not parseable JSON, so what the run will read cannot be checked.\n`,
-        );
+        process.stderr.write(`${file}: ${key} is not parseable JSON, so what the run will read cannot be checked.\n`);
         process.exitCode = 1;
         continue;
       }
@@ -541,31 +445,25 @@ for (const file of readdirSync(workflowDirectory)) {
         if (handler[setting] !== expected) {
           process.stderr.write(
             `${file}: ${key}.${name}.${setting} is ${JSON.stringify(handler[setting])}, not ${JSON.stringify(expected)}. ` +
-              `The compiler drops the whole configuration on a parse failure and still succeeds, so check the worker's frontmatter for that key (FR-052).\n`,
+            `The compiler drops the whole configuration on a parse failure and still succeeds, so check the worker's frontmatter for that key (FR-052).\n`,
           );
           process.exitCode = 1;
         }
       }
       for (const setting of expectations.absent) {
         if (setting in handler) {
-          process.stderr.write(
-            `${file}: ${key}.${name}.${setting} is set; its absence is the decision (FR-052).\n`,
-          );
+          process.stderr.write(`${file}: ${key}.${name}.${setting} is set; its absence is the decision (FR-052).\n`);
           process.exitCode = 1;
         }
       }
       for (const setting of expectations.nonEmpty) {
         if (typeof handler[setting] !== "string" || handler[setting] === "") {
-          process.stderr.write(
-            `${file}: ${key}.${name}.${setting} is empty; the profile's value did not reach the lock (FR-025, FR-052).\n`,
-          );
+          process.stderr.write(`${file}: ${key}.${name}.${setting} is empty; the profile's value did not reach the lock (FR-025, FR-052).\n`);
           process.exitCode = 1;
         }
       }
       if (handler["patch_format"] !== undefined && handler["patch_format"] !== "bundle") {
-        process.stderr.write(
-          `${file}: ${key}.${name}.patch_format is ${JSON.stringify(handler["patch_format"])}; only bundle applies fast-forward (research R2).\n`,
-        );
+        process.stderr.write(`${file}: ${key}.${name}.patch_format is ${JSON.stringify(handler["patch_format"])}; only bundle applies fast-forward (research R2).\n`);
         process.exitCode = 1;
       }
     }
@@ -582,7 +480,7 @@ for (const file of readdirSync(workflowDirectory)) {
       const lines = injections.map((match) => rewritten.slice(0, match.index).split("\n").length);
       process.stderr.write(
         `${file}: the memory secret was injected ${injections.length} times, at lines ${lines.join(", ")}. ` +
-          `It belongs to the agent step alone; re-anchor the injection in payload/scripts/compile-agent-workflows.mjs.\n`,
+        `It belongs to the agent step alone; re-anchor the injection in payload/scripts/compile-agent-workflows.mjs.\n`,
       );
       process.exitCode = 1;
     }
@@ -591,7 +489,7 @@ for (const file of readdirSync(workflowDirectory)) {
   if (!rewritten.includes(SENTINEL)) {
     process.stderr.write(
       `${file}: the generated-file header changed and the post-processing sentinel was not placed; ` +
-        `re-anchor the SENTINEL insert in payload/scripts/compile-agent-workflows.mjs.\n`,
+      `re-anchor the SENTINEL insert in payload/scripts/compile-agent-workflows.mjs.\n`,
     );
     process.exitCode = 1;
   }
