@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/review/hand-conflict-to-gate/hand-conflict-to-gate.sh. Profile digest: b15a1011b200. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/actions/review/hand-conflict-to-gate/hand-conflict-to-gate.sh. Profile digest: b15a1011b200. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # After apply-review pushes, a head that conflicts with its base goes to the merge gate, because
 # nothing else will send it there (incident I-104).

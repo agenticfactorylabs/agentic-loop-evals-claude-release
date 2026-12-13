@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "package": "@software-factory-dev/loop",
+  "package": "@agenticfactorylabs/loop",
   "version": "0.5.1",
   "digest": "b15a1011b200fb2651fd965935696bb3778ca3242eef55c75739628d6ade0921",
   "profileSha256": "0a430ec4120b97dc64e00fc634dd089daff6cc45498c02a918a499944103a21c",
