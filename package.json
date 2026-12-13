@@ -6,8 +6,12 @@
   "packageManager": "pnpm@10.30.3",
   "scripts": {
     "build": "node --check src/duration.mjs",
+    "format": "prettier --write \"src/**/*.mjs\" \"test/**/*.mjs\" \"scripts/**/*.mjs\" \"public/*.html\" package.json",
     "lint": "node --check src/duration.mjs && node --check test/duration.test.mjs",
     "test": "node --test test/*.test.mjs",
     "preview": "node scripts/preview.mjs"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2"
   }
 }
