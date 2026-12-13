@@ -31,5 +31,6 @@ test("prefers weeks over days when a value divides exactly", () => {
 });
 
 test("round-trips everything it parses", () => {
-  for (const value of ["45s", "5m", "90m", "2h", "3d", "2w"]) assert.equal(format(parse(value)), value);
+  for (const value of ["45s", "5m", "90m", "2h", "3d", "2w"])
+    assert.equal(format(parse(value)), value);
 });

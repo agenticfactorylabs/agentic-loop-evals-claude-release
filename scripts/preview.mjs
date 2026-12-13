@@ -18,7 +18,9 @@ export function server() {
     }
     try {
       const body = await readFile(file);
-      response.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" }).end(body);
+      response
+        .writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" })
+        .end(body);
     } catch {
       response.writeHead(404).end("not found");
     }
@@ -27,5 +29,7 @@ export function server() {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const port = Number(process.env.PORT ?? 4173);
-  server().listen(port, "127.0.0.1", () => console.log(`The duration page answers at http://127.0.0.1:${port}/`));
+  server().listen(port, "127.0.0.1", () =>
+    console.log(`The duration page answers at http://127.0.0.1:${port}/`),
+  );
 }
