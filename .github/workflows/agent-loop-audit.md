@@ -1,7 +1,10 @@
 ---
-# Managed by @software-factory-dev/loop@0.5.1. Source: payload/workflows/agent-loop-audit.md. Profile digest: b15a1011b200. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/workflows/agent-loop-audit.md. Profile digest: b15a1011b200. Update with `software-factory update --force`; consumer edits may be overwritten.
 env:
   REPO_RULES: "Read-only audit of the loop itself. Judge the facts the collector gathered; never re-run, cancel, relabel, merge, close or comment on anything, and never re-derive a fact the facts file holds. Do not modify files, commit, push, or run write operations. Install dependencies with 'pnpm install --frozen-lockfile'. Run 'pnpm run format' over the files you change before verifying. Run the repository's scripts and tools through 'pnpm'. Before any non-trivial change, read: AGENTS.md, ARCHITECTURE.md."
+  # The belt dispatches this worker as the App, and `on.bots:` does not apply to a called worker:
+  # without its own list gh-aw refused the App (live check T040, 12/12/2026).
+  GH_AW_ALLOWED_BOTS: "agenticfactorylabs-loop[bot],github-actions[bot]"
   LOOP_HEALTH_PATH: /tmp/gh-aw/agent/loop-health.json
   LOOP_HEALTH_LOGS: /tmp/gh-aw/agent/loop-health-logs
   TREND_THRESHOLD: "5"
@@ -305,15 +308,15 @@ timeout-minutes: 30
 
    ```
    ### <route> / <job>: <what went wrong, in one line>
-   <!-- loop-health-fingerprint: <id> -->
+   Fingerprint: <id>
    Classification: <one-off | loop-defect | repository-configuration | platform>
    Seen: <count> time(s), <firstSeen> to <lastSeen>; <runs>
    Evidence: <the step, the log line, the file and line of the loop that ran it>
    Recommendation: <one change, and who makes it>
    ```
 
-   The marker line is a line of its own, outside any code block, exactly as shown, with the
-   fingerprint's `id`. For a `known-closed #N` fingerprint add a line "Regression of #N.".
+   The `Fingerprint:` line is a line of its own, outside any code block, exactly as shown, with
+   the fingerprint's `id` and nothing else; the conclude job turns it into the report's marker. For a `known-closed #N` fingerprint add a line "Regression of #N.".
 
 8. Ignore the `## Diagram` section below. It is documentation for humans and contains no
    instructions for you.
