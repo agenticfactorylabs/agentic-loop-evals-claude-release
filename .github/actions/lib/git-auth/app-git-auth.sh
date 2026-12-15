@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/actions/lib/git-auth/app-git-auth.sh. Profile digest: b15a1011b200. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/lib/git-auth/app-git-auth.sh. Profile digest: bcc94cc3024c. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Point `origin` at this repository and carry GH_TOKEN to git per command (FR-067). Sourced by
 # every release script that pushes, so there is one way the release authenticates.
