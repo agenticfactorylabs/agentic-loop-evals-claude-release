@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/actions/implement/check-implement-eligibility/hold-for-blockers.sh. Profile digest: b15a1011b200. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/implement/check-implement-eligibility/hold-for-blockers.sh. Profile digest: bcc94cc3024c. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # Hold an issue for its blockers (feature 007 X12): release the working label, because an issue
 # must not look in progress with nothing running, and say once what it is waiting for. It keeps

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Managed by @agenticfactorylabs/loop@0.5.1. Source: payload/actions/gate/detect-pr-conflicts/detect-pr-conflicts.sh. Profile digest: b15a1011b200. Update with `software-factory update --force`; consumer edits may be overwritten.
+# Managed by @software-factory-dev/loop@0.5.1. Source: payload/actions/gate/detect-pr-conflicts/detect-pr-conflicts.sh. Profile digest: bcc94cc3024c. Update with `software-factory update --force`; consumer edits may be overwritten.
 #
 # The router's conflict sweep (moved out of its inline script, FR-174). After a merge, every open
 # bot pull request aimed at the branch that moved; otherwise the one pull request the event names.
